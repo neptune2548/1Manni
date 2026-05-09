@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="พื้นที่เก็บความรู้สึกของคนสองคนที่ยังไม่เคยเจอกัน — LDR Memory Interactive Story">
+    <title>LDRwithyou · คืนที่คิดถึง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400;500&family=Noto+Serif+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor Glow -->
+    <div id="cursor-glow"></div>
+
+    <!-- Star Particles Background -->
+    <canvas id="stars-canvas"></canvas>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-inner">
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+            <p class="loading-text">Connecting<span class="ellipsis">...</span></p>
+        </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <nav id="page-nav" aria-label="Page navigation">
+        <button class="nav-dot active" data-page="0" aria-label="Intro"></button>
+        <button class="nav-dot" data-page="1" aria-label="First Connection"></button>
+        <button class="nav-dot" data-page="2" aria-label="Small Moments"></button>
+        <button class="nav-dot" data-page="3" aria-label="Messages"></button>
+        <button class="nav-dot" data-page="4" aria-label="Distance"></button>
+        <button class="nav-dot" data-page="5" aria-label="Music"></button>
+        <button class="nav-dot" data-page="6" aria-label="Gift"></button>
+        <button class="nav-dot" data-page="7" aria-label="Final"></button>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+
+    <!-- Main Story Container -->
+    <main id="story-container">
+
+        <!-- PAGE 0: Intro -->
+        <section id="page-intro" class="story-page active" data-index="0">
+            <div class="page-content center">
+                <div class="intro-badge stagger-1">
+                    <span class="badge-dot"></span>
+                    <span>1M</span>
+                </div>
+                <h1 class="intro-headline stagger-2">
+                    <span class="line-reveal">GREETING MY PRINCESS</span>
+                </h1>
+                <p class="intro-sub stagger-3">
+                    <span class="line-reveal delay-200">YOU KNOW WHAT IS THIS DAY</span>
+                </p>
+                <div class="intro-time stagger-4">
+                    <span id="live-time" class="time-display"></span>
+                </div>
+                <button id="start-btn" class="glow-btn stagger-5" aria-label="Start story">
+                    <span>Begin</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="scroll-hint stagger-6">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>scroll or click</span>
+            </div>
+        </section>
+
+        <!-- PAGE 1: First Connection -->
+        <section id="page-first" class="story-page" data-index="1">
+            <div class="page-content center">
+                <div class="section-eyebrow stagger-1">Memory 01</div>
+                <div class="sequential-text">
+                    <p class="seq-line stagger-2">At first I didn't think we'd be this close</p>
+                    <p class="seq-line stagger-3">Just a stranger in this wide world</p>
+                    <p class="seq-line stagger-4 accent">But that day's chat wasn't like the others</p>
+                    <p class="seq-line stagger-5">Something made me want to know you more</p>
+                </div>
+                <button class="first-date-tag reveal-chat-btn stagger-6" id="reveal-chat-btn" aria-expanded="false">
+                    <span class="tag-icon">🌙</span>
+                    <span>The first day we talked</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+                <!-- Chat Reveal Panel -->
+                <div class="chat-reveal-panel" id="chat-reveal-panel" aria-hidden="true">
+                    <img src="img/single-chat.jpg" alt="Our first chat" class="real-chat-img">
+                </div>
+            </div>
+            <button class="page-nav-btn next-btn" aria-label="Next">→</button>
+        </section>
+
+        <!-- PAGE 2: Small Moments -->
+        <section id="page-moments" class="story-page" data-index="2">
+            <div class="page-content center">
+                <div class="section-eyebrow stagger-1">Memory 02</div>
+                <h2 class="section-title stagger-2">Small Moments</h2>
+
+                <div class="moments-grid">
+                    <div class="moment-card stagger-3">
+                        <div class="moment-icon">💬</div>
+                        <p class="moment-time">23:47</p>
+                        <p class="moment-text">Staying up late waiting<br>just to see your message pop up</p>
+                    </div>
+                    <div class="moment-card stagger-4">
+                        <div class="moment-icon">🎵</div>
+                        <p class="moment-time">00:12</p>
+                        <p class="moment-text">Sharing songs,<br>listening together from afar</p>
+                    </div>
+                    <div class="moment-card stagger-5">
+                        <div class="moment-icon">🕵️</div>
+                        <p class="moment-time">01:18</p>
+                        <p class="moment-text">Playing WHO ARE YOU<br>anime version all night long</p>
+                    </div>
+                </div>
+
+                <div class="moments-caption stagger-6">
+                    <span class="cap-star">✦</span>
+                    <p>every little moment with you<br>felt like the best part of my day</p>
+                    <span class="cap-star">✦</span>
+                </div>
+            </div>
+            <button class="page-nav-btn next-btn" aria-label="Next">→</button>
+        </section>
+
+        <!-- PAGE 3: Messages Timeline -->
+        <section id="page-messages" class="story-page" data-index="3">
+            <div class="page-content center wide">
+                <div class="section-eyebrow stagger-1">Memory 03</div>
+                <h2 class="section-title stagger-2">Messages I Still Remember</h2>
+
+                <div class="chat-timeline">
+                    <div class="chat-bubble left stagger-3">
+                        <p>รักอ้วนจัง</p>
+                        <time>22:14</time>
+                    </div>
+                    <div class="chat-bubble right has-reply stagger-4">
+                        <div class="reply-preview">
+                            <span class="reply-bar"></span>
+                            <span class="reply-text">รักอ้วนจัง</span>
+                        </div>
+                        <p>รักอ้วนกว่า</p>
+                        <time>22:14</time>
+                    </div>
+                    <div class="chat-bubble left stagger-5">
+                        <p>ถ้าเค้าว่าง เดี๋ยวเค้านั่งรถไปหานะคะ</p>
+                        <time>22:15</time>
+                    </div>
+                    <div class="chat-bubble left stagger-6">
+                        <p>ไปให้กอดๆจุ้บๆเยย</p>
+                        <time>22:15</time>
+                    </div>
+                    <div class="chat-bubble left stagger-7">
+                        <p>ฮิฮิ</p>
+                        <time>22:15</time>
+                    </div>
+                    <div class="chat-bubble left stagger-8">
+                        <p>😼🫰</p>
+                        <time>22:16</time>
+                    </div>
+                    <div class="chat-bubble right has-reply stagger-8">
+                        <div class="reply-preview">
+                            <span class="reply-bar"></span>
+                            <span class="reply-text">ถ้าเค้าว่าง เดี๋ยวเค้านั่งรถไปหานะคะ</span>
+                        </div>
+                        <p>แน้</p>
+                        <time>22:17</time>
+                    </div>
+                    <div class="chat-bubble right stagger-8">
+                        <p>ฟิลไหน</p>
+                        <time>22:17</time>
+                    </div>
+                    <div class="chat-bubble system stagger-8">
+                        <p>· ข้อความที่ทำให้ผมมีความสุขมากๆ ·</p>
+                    </div>
+                </div>
+            </div>
+            <button class="page-nav-btn next-btn" aria-label="Next">→</button>
+        </section>
+
+        <!-- PAGE 4: Distance -->
+        <section id="page-distance" class="story-page" data-index="4">
+            <div class="page-content center">
+                <div class="section-eyebrow stagger-1">Memory 04</div>
+
+                <!-- Real Map via Leaflet -->
+                <div class="world-map-container stagger-2" id="world-map" style="position: relative; width: 100%; height: 400px;">
+                    <div id="leaflet-bg" style="position: absolute; inset: 0; background: var(--bg); z-index: 1;"></div>
+                    
+                    <!-- Connection dots and arc overlay -->
+                    <div class="connection-layer" id="connection-layer" style="position: absolute; inset: 0; z-index: 10; pointer-events: none;">
+                        <div class="location-dot me" id="dot-me" style="position: absolute; transform: translate(-50%, -50%);">
+                            <div class="dot-pulse"></div>
+                            <div class="dot-label">Me · Ayutthaya</div>
+                        </div>
+                        <div class="location-dot you" id="dot-you" style="position: absolute; transform: translate(-50%, -50%);">
+                            <div class="dot-pulse"></div>
+                            <div class="dot-label">You · Phitsanulok</div>
+                        </div>
+                        <svg class="connection-svg" id="connection-svg" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;">
+                            <defs>
+                                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#93c5fd;stop-opacity:0.9"/>
+                                    <stop offset="50%" style="stop-color:#60a5fa;stop-opacity:1"/>
+                                    <stop offset="100%" style="stop-color:#93c5fd;stop-opacity:0.9"/>
+                                </linearGradient>
+                            </defs>
+                            <path id="arc-path" class="arc-line" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-dasharray="300" stroke-dashoffset="300"/>
+                            <circle r="4" fill="#93c5fd">
+                                <animateMotion dur="3s" repeatCount="indefinite">
+                                    <mpath href="#arc-path"/>
+                                </animateMotion>
+                            </circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="distance-text stagger-3">YOU MAY BE FAR AWAY</p>
+                <p class="distance-subtext stagger-4">BUT YOU STILL FEEL CLOSE TO ME</p>
+
+            </div>
+            <button class="page-nav-btn next-btn" aria-label="Next">→</button>
+        </section>
+
+        <!-- PAGE 5: Music Moment -->
+        <section id="page-music" class="story-page" data-index="5">
+            <div class="page-content center">
+                <div class="section-eyebrow stagger-1">Memory 05</div>
+                <h2 class="section-title stagger-2">The Song That Reminds Me of You</h2>
+
+                <!-- Visualizer Bars -->
+                <div class="visualizer stagger-3" id="visualizer" aria-hidden="true">
+                    <div class="bar" style="--h:40%"></div>
+                    <div class="bar" style="--h:70%"></div>
+                    <div class="bar" style="--h:55%"></div>
+                    <div class="bar" style="--h:85%"></div>
+                    <div class="bar" style="--h:45%"></div>
+                    <div class="bar" style="--h:75%"></div>
+                    <div class="bar" style="--h:60%"></div>
+                    <div class="bar" style="--h:90%"></div>
+                    <div class="bar" style="--h:50%"></div>
+                    <div class="bar" style="--h:65%"></div>
+                    <div class="bar" style="--h:40%"></div>
+                    <div class="bar" style="--h:80%"></div>
+                    <div class="bar" style="--h:55%"></div>
+                    <div class="bar" style="--h:70%"></div>
+                    <div class="bar" style="--h:45%"></div>
+                    <div class="bar" style="--h:85%"></div>
+                    <div class="bar" style="--h:60%"></div>
+                    <div class="bar" style="--h:40%"></div>
+                </div>
+
+                <!-- Music Player UI -->
+                <div class="music-player stagger-4">
+                    <div class="player-track">
+                        <div class="track-vinyl" id="vinyl">
+                            <div class="vinyl-center"></div>
+                        </div>
+                        <div class="track-info">
+                            <p class="track-name">Golden Hour - JVKE</p>
+                            <p class="track-artist">เพลงสำหรับคนพิเศษอย่างคุณ</p>
+                        </div>
+                    </div>
+                    <div class="player-controls">
+                        <button id="play-btn" class="play-control-btn" aria-label="Play music">
+                            <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" width="28" height="28" style="display:none">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="player-progress">
+                        <div class="progress-track">
+                            <div class="progress-thumb" id="music-progress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <audio id="bg-music" src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" loop></audio>
+                <div id="yt-player-container" style="position: absolute; opacity: 0; pointer-events: none;"></div>
+                <p class="music-note stagger-5">Press to listen together ✦</p>
+            </div>
+            <button class="page-nav-btn next-btn" aria-label="Next">→</button>
+        </section>
+
+        <!-- PAGE 6: Gift -->
+        <section id="page-gift" class="story-page" data-index="6">
+            <div class="page-content center">
+                <div class="section-eyebrow stagger-1">Something Special</div>
+                <p class="gift-title stagger-2">Here's a gift for you</p>
+                <div class="gift-envelope stagger-3" id="gift-envelope">
+                    <div class="envelope-flap" id="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-letter" id="envelope-letter">
+                            <p class="letter-greeting">To my Princess 🤍</p>
+                            <p class="letter-body">วันนี้ครบ 1 เดือนแล้วนะ<br>ขอบคุณที่ทำให้ทุกวันของผมดีขึ้นเสมอ<br><br>ไม่ว่าจะไกลแค่ไหน<br>ผมก็คิดถึงเธอทุกวันเลยนะ<br><br>รักมากๆ เลยนะ 🌙</p>
+                        </div>
+                    </div>
+                </div>
+                <img src="img/bouquet.png" alt="Bouquet" class="gift-bouquet" id="gift-bouquet">
+                <p class="gift-hint stagger-4" id="gift-hint">Click to open ✦</p>
+            </div>
+            <button class="page-nav-btn next-btn" aria-label="Next">→</button>
+        </section>
+
+        <!-- PAGE 7: Final -->
+        <section id="page-final" class="story-page" data-index="7">
+            <div class="page-content center">
+                <div class="final-stars" aria-hidden="true">
+                    <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+                </div>
+                <p class="final-line stagger-1"><span style="font-family: var(--sans); font-weight: 500;">1</span>ST MONTH ANNIVERSARY</p>
+                <p class="final-line accent stagger-2">I'M REALLY HAPPY TO HAVE MET YOU</p>
+                <p class="final-line accent stagger-3">I LOVE YOU SO MUCH</p>
+                <div class="final-divider stagger-4">
+                    <span></span><span class="diamond">◇</span><span></span>
+                </div>
+                <p class="final-sub stagger-5">
+                    Every night I missed you, every message we shared —<br>
+                    it's all still here
+                </p>
+                <button id="see-you-btn" class="glow-btn stagger-6" aria-label="See you someday">
+                    <span>See you someday</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </button>
+                <p class="restart-hint stagger-7">Click "See you someday" to go back to the beginning</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>

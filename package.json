@@ -1,0 +1,17 @@
+{
+  "name": "ldrwithyou",
+  "version": "1.0.0",
+  "description": "LDR Memory Interactive Story Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["ldr", "memory", "interactive", "story"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
